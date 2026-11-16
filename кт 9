@@ -1,0 +1,39 @@
+namespace ConsoleApp2
+{
+    internal class Program
+    {
+        static unsafe void Main(string[] args)
+        {
+            // Кейс 1
+            int[] numbers = { 1, 2, 3, 4, 5 };
+
+            Console.WriteLine("До: " + string.Join(" ", numbers));
+
+            fixed (int* p = numbers)
+            {
+                for (int i = 0; i < numbers.Length; i++)
+                {
+                    *(p + i) += 10;
+                }
+            }
+
+            Console.WriteLine("После: " + string.Join(" ", numbers));
+            Console.WriteLine();
+
+            // Кейс 2
+            int x = 50;
+            int* ptr = &x;
+            int** pp = &ptr;
+
+            Console.WriteLine($"Адрес x: 0x{(ulong)ptr:X}");
+            Console.WriteLine($"Адрес указателя ptr: 0x{(ulong)pp:X}");
+            Console.WriteLine($"Значение x до: {x}");
+
+            **pp = 999;
+
+            Console.WriteLine($"Значение x после изменения через **pp: {x}");
+
+            Console.ReadKey();
+        }
+    }
+}
