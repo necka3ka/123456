@@ -1,0 +1,89 @@
+class Person
+{
+    public string Name = "";
+    public int Age;
+}
+
+class Program
+{
+    static void Main()
+    {
+        int x = 5;
+        int y = 10;
+
+        Console.WriteLine($"Исходные значения: x = {x}, y = {y}");
+
+        SwapWithoutRef(x, y);
+        Console.WriteLine($"После SwapWithoutRef: x = {x}, y = {y}");
+
+        Console.WriteLine();
+
+        SwapWithRef(ref x, ref y);
+        Console.WriteLine($"После SwapWithRef: x = {x}, y = {y}");
+
+        Person person1 = new Person();
+        person1.Name = "Алексей";
+        person1.Age = 30;
+
+        Person person2 = new Person();
+        person2.Name = "Мария";
+        person2.Age = 25;
+
+        Console.WriteLine();
+        Console.WriteLine("Исходные данные:");
+        Console.WriteLine($"Name: {person1.Name}, Age: {person1.Age}");
+        Console.WriteLine($"Name: {person2.Name}, Age: {person2.Age}");
+
+        Console.WriteLine();
+        Console.WriteLine("--- Попытка сброса БЕЗ ref ---");
+        ResetPersonWithoutRef(person1);
+        Console.WriteLine($"person1 не null: Name: {person1.Name}, Age: {person1.Age}");
+
+        Console.WriteLine();
+        Console.WriteLine("--- Попытка сброса С ref ---");
+        ResetPersonWithRef(ref person2);
+
+        if (person2 == null)
+        {
+            Console.WriteLine("person2 is null : Name: null, Age: null;");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("--- Изменение состояния объекта (без ref) ---");
+        ChangeName(person1);
+        Console.WriteLine($"Name: {person1.Name}, Age: {person1.Age}");
+    }
+
+    static void SwapWithoutRef(int a, int b)
+    {
+        int temp = a;
+        a = b;
+        b = temp;
+        Console.WriteLine($"Внутри SwapWithoutRef: a = {a}, b = {b}");
+    }
+
+    static void SwapWithRef(ref int a, ref int b)
+    {
+        int temp = a;
+        a = b;
+        b = temp;
+        Console.WriteLine($"Внутри SwapWithRef: a = {a}, b = {b}");
+    }
+
+    static void ResetPersonWithoutRef(Person person)
+    {
+        person = null;
+        Console.WriteLine("Внутри ResetPersonWithoutRef: person установлен в null.");
+    }
+
+    static void ResetPersonWithRef(ref Person person)
+    {
+        person = null;
+        Console.WriteLine("Внутри ResetPersonWithRef: person установлен в null.");
+    }
+
+    static void ChangeName(Person person)
+    {
+        person.Name = "Петр";
+    }
+}
