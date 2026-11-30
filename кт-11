@@ -1,0 +1,122 @@
+using System;
+using System.Text;
+
+abstract class Vehicle
+{
+    protected string brand;
+    protected string model;
+    protected int year;
+
+    protected Vehicle(string brand, string model, int year)
+    {
+        this.brand = brand;
+        this.model = model;
+        this.year = year;
+    }
+
+    public string Brand
+    {
+        get { return brand; }
+    }
+
+    public string Model
+    {
+        get { return model; }
+    }
+
+    public int Year
+    {
+        get { return year; }
+    }
+
+    public abstract void StartEngine();
+
+    public virtual string GetInfo()
+    {
+        return $"{Brand} {Model}, год выпуска: {Year}";
+    }
+}
+
+class Car : Vehicle
+{
+    private int numberOfDoors;
+
+    public Car(string brand, string model, int year, int numberOfDoors)
+        : base(brand, model, year)
+    {
+        this.numberOfDoors = numberOfDoors;
+    }
+
+    public int NumberOfDoors
+    {
+        get { return numberOfDoors; }
+    }
+
+    public override void StartEngine()
+    {
+        Console.WriteLine("Двигатель автомобиля заведён.");
+    }
+
+    public override string GetInfo()
+    {
+        return $"Автомобиль {base.GetInfo()}, количество дверей: {NumberOfDoors}";
+    }
+}
+
+class Motorcycle : Vehicle
+{
+    private bool hasSidecar;
+
+    public Motorcycle(string brand, string model, int year, bool hasSidecar)
+        : base(brand, model, year)
+    {
+        this.hasSidecar = hasSidecar;
+    }
+
+    public bool HasSidecar
+    {
+        get { return hasSidecar; }
+    }
+
+    public override void StartEngine()
+    {
+        Console.WriteLine("Двигатель мотоцикла заведён.");
+    }
+
+    public override string GetInfo()
+    {
+        string sidecar = "нет";
+
+        if (HasSidecar)
+        {
+            sidecar = "есть";
+        }
+
+        return $"Мотоцикл {base.GetInfo()}, коляска: {sidecar}";
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.OutputEncoding = Encoding.UTF8;
+
+        Car car1 = new Car("Toyota", "Camry", 2020, 4);
+        Car car2 = new Car("Mazda", "MX-5", 2022, 2);
+        Motorcycle motorcycle1 = new Motorcycle("Урал", "Gear Up", 2021, true);
+        Motorcycle motorcycle2 = new Motorcycle("RTX", "5090", 2027, false);
+
+        Vehicle[] vehicles = { car1, car2, motorcycle1, motorcycle2 };
+
+        foreach (Vehicle vehicle in vehicles)
+        {
+            Console.WriteLine(vehicle.GetInfo());
+            vehicle.StartEngine();
+            Console.WriteLine();
+        }
+    }
+}
+
+
+
