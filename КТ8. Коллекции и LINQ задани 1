@@ -1,0 +1,58 @@
+
+using System;
+using System.Collections.Generic;
+
+class Book
+{
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public string Author { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        List<Book> books = new List<Book>();
+
+        books.Add(new Book { Id = 1, Title = "Война и мир", Author = "хз" });
+        books.Add(new Book { Id = 2, Title = "Преступление и наказание", Author = "Достоевский" });
+        books.Add(new Book { Id = 3, Title = "Мастер", Author = "БТВ" });
+        books.Add(new Book { Id = 4, Title = "Евгений Онегин", Author = "Пушкин" });
+
+        Dictionary<int, string> takenBooks = new Dictionary<int, string>();
+
+        takenBooks.Add(1, "Иван");
+        takenBooks.Add(3, "Алексей");
+
+        HashSet<string> readers = new HashSet<string>();
+
+        readers.Add("Иван");
+        readers.Add("Алексей");
+        readers.Add("а можно на кулаках");
+        readers.Add("Иван");
+
+        Console.WriteLine("Каталог книг:");
+
+        foreach (Book book in books)
+        {
+            Console.WriteLine(book.Id + ". " + book.Title + " - " + book.Author);
+        }
+
+        Console.WriteLine("\nВыданные книги:");
+
+        foreach (var item in takenBooks)
+        {
+            Console.WriteLine("ID книги: " + item.Key + ", читатель: " + item.Value);
+        }
+
+        Console.WriteLine("\nСписок читателей:");
+
+        foreach (string reader in readers)
+        {
+            Console.WriteLine(reader);
+        }
+
+        Console.ReadKey();
+    }
+}
